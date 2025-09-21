@@ -1210,6 +1210,16 @@ def video_generate(video_image,video_input_prompt,video_model,video_device,video
         print(f'[video_generate] vllm_stop_response: {vllm_stop_response} ...')
         logging.info(f'[video_generate] vllm_stop_response: {vllm_stop_response} ...')
     
+        container_image_stop_response = requests.post(BACKEND_URL, json={
+            "method":"restart",
+            "model":"container_image"
+        }, timeout=60)
+        print(f'[llm_prompt] >> container_image_stop_response: {container_image_stop_response}')
+        logging.info(f'[llm_prompt] >> container_image_stop_response: {container_image_stop_response}')
+        
+
+
+
         VIDEO_URL = f'http://container_video:{os.getenv("VIDEO_PORT")}/generate'
 
         print(f'[video_generate] VIDEO_URL ... {VIDEO_URL}')
